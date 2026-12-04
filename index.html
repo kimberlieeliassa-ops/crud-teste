@@ -1,34 +1,61 @@
 <!DOCTYPE html>
-<html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Título exibido na aba do navegador -->
+    <title>Achados e Perdidos - Escola</title>
+    <!-- Estilos CSS da página -->
+    <style>
+        /* Estilo geral da página */
+        body { font-family: Arial, sans-serif; max-width: 900px; margin: 30px auto; padding: 0 15px;
+        /* Estilo do formulário de cadastro */
+        form { display: grid; gap: 10px; background: #f4f6f9; padding: 15px; border-radius: 8px; margin-bottom: 25px; }
+        /* Estilo dos campos e do botão */
+        input, button { padding: 8px; font-size: 14px; }
+        /* Estilo do botão de cadastrar */
+        button { cursor: pointer; background: #0f2c59; color: white; border: none; border-radius: 4px; }
+        /* Estilo da tabela */
+        table { width: 100%; border-collapse: collapse; }   
+        /* Estilo das células da tabela */
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+        /* Estilo do cabeçalho da tabela */
+        th { background: #0f2c59; color: white; }
+    </style>
+</head>
 <body>
-    <h3>Minhas Tarefas</h3>
-    <input id="campo" placeholder="Nova tarefa...">
-    <button onclick="salvar()">Salvar</button>
-    <ul id="lista"></ul>
+    <h1> Sistema de Achados e Perdidos</h1>
 
-    <script>
-        const URL = "http://localhost:5000/tarefas";
+    <!-- Formulário de Cadastro - CREATE -->
+    <form id="form-cadastro">
+        <h3>Cadastrar Novo Item Encontrado</h3>
+        <input type="text" id="titulo" placeholder="Título do item (ex: Garrafa Azul)" required>
+        <input type="text" id="descricao" placeholder="Descrição (cor, marca, detalhes...)">
+        <input type="text" id="local_encontrado" placeholder="Local encontrado (ex: Quadra)" required>
+        <input type="date" id="data_encontro" required>
+        <button type="submit">Cadastrar Item</button>
+    </form>
 
-        // Pede pro Python listar (GET)
-        async function carregar() {
-            const res = await fetch(URL);
-            const dados = await res.json();
-            document.getElementById("lista").innerHTML = dados.map(t => `<li>${t.descricao}</li>`).join("");
-        }
+    <!-- Tabela de Listagem - READ / UPDATE / DELETE -->
+    <!-- Exibe os itens cadastrados e as ações disponíveis -->
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Título</th>
+                <th>Descrição</th>
+                <th>Local</th>
+                <th>Data</th>
+                <th>Status</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <!-- Linhas preenchidas automaticamente pelo JavaScript -->
+        <tbody id="tabela-itens"></tbody>
+    </table>
 
-        // Manda pro Python salvar (POST)
-        async function salvar() {
-            const texto = document.getElementById("campo").value;
-            await fetch(URL, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ descricao: texto })
-            });
-            document.getElementById("campo").value = "";
-            carregar();
-        }
-
-        carregar(); // Executa ao abrir a página
-    </script>
+    <!-- Importa o arquivo JavaScript -->
+    <!-- Conecta o index.html com o script.js -->
+    <script src="script.js"></script>
 </body>
 </html>
